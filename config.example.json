@@ -1,0 +1,110 @@
+{
+  "paths": {
+    "corpus_dir": "./data/corpus",
+    "index_dir": "./data/index",
+    "cloud_export_dir": "./data/cloud-export",
+    "projects_root": "~/Projects"
+  },
+  "clients": {
+    "t3_code": {
+      "enabled": true,
+      "db_path": "~/.t3/userdata/statev2.sqlite",
+      "env_id": ""
+    },
+    "antigravity": {
+      "enabled": true,
+      "summaries_db": "~/.gemini/antigravity/conversation_summaries.db",
+      "brain_glob": "~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl"
+    },
+    "codex": {
+      "enabled": true,
+      "sessions_glob": "~/.codex/sessions/**/*.jsonl"
+    },
+    "claude_code": {
+      "enabled": true,
+      "sessions_globs": [
+        "~/.claude/projects/**/*.jsonl"
+      ]
+    }
+  },
+  "privacy": {
+    "exclude_patterns": [
+      "private-vault",
+      "personal-vault",
+      "passwordvault",
+      "secrets-private"
+    ],
+    "extra_doc_exclude_substrings": [
+      "node_modules",
+      ".git",
+      "__pycache__",
+      "/reviews/",
+      "\\reviews\\",
+      "/_archive/",
+      "\\_archive\\"
+    ]
+  },
+  "truth_docs": {
+    "enabled": true,
+    "extra_paths": [],
+    "explicit_rel_paths": [
+      "AGENTS.md",
+      "PROJECTS_INDEX.md"
+    ],
+    "truth_filenames": [
+      "state.md",
+      "agents.md"
+    ]
+  },
+  "projects": {
+    "rules": [
+      {
+        "id": "web-app",
+        "name": "Web App",
+        "isolated": false,
+        "match_tokens": ["web-app", "frontend", "backend"]
+      },
+      {
+        "id": "infra-ops",
+        "name": "Infra & Ops",
+        "isolated": false,
+        "match_tokens": ["infra", "devops", "ops"]
+      },
+      {
+        "id": "client-sandbox",
+        "name": "Isolated Client Project",
+        "isolated": true,
+        "match_tokens": ["client-sandbox", "third-party-host"]
+      }
+    ],
+    "category_aliases": {}
+  },
+  "search": {
+    "bilingual_synonyms": {
+      "反重力": ["antigravity", "agy"],
+      "antigravity": ["反重力", "agy"],
+      "代理": ["proxy", "mihomo", "clash"],
+      "数据库": ["sqlite", "postgres", "mysql"]
+    },
+    "current_state_cues": [
+      "现在",
+      "当前",
+      "目前",
+      "现行",
+      "最新基线",
+      "怎么配",
+      "如何配置",
+      "current setup",
+      "latest baseline",
+      "how is it configured"
+    ]
+  },
+  "models": {
+    "summary_model": "gemini-3.1-flash-lite",
+    "gemini_embed_model": "gemini-embedding-001",
+    "gemini_embed_dim": 768,
+    "gemini_rerank_model": "gemini-3.1-flash-lite",
+    "ollama_embed_model": "qwen3-embedding:0.6b",
+    "ollama_url": "http://127.0.0.1:11434/api/embed"
+  }
+}

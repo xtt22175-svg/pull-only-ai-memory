@@ -1,0 +1,28 @@
+# Pull-Only Local AI Memory
+.gitignore_local
+config.json
+.env
+.env.*
+
+# Derived local data / corpus / indexes (NEVER commit!)
+data/
+corpus/
+index/
+cloud-export/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.npy
+*.npz
+.sync-state.json
+.build.lock
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
